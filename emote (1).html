@@ -1,0 +1,3722 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>D5M TEAM - مرسل رقصات فري فاير الاحترافي</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: #0f0f0f;
+            color: #f0f0f0;
+            min-height: 100vh;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(108, 92, 231, 0.1) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(232, 67, 147, 0.1) 0%, transparent 20%);
+        }
+        
+        .matrix-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            opacity: 0.2;
+        }
+        
+        .container {
+            max-width: 1500px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* Header */
+        header {
+            background: rgba(24, 24, 24, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 16px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.4);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            margin-bottom: 30px;
+            border-radius: 12px;
+        }
+        
+        header h1 {
+            font-size: 24px;
+            margin: 0;
+            color: #f0f0f0;
+            font-weight: 700;
+            background: linear-gradient(90deg, #6c5ce7, #e84393);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 0.5px;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            color: #6c5ce7;
+        }
+        
+        /* Dropdown */
+        .dropdown {
+            position: relative;
+        }
+        
+        .dropdown button {
+            background: #6c5ce7;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            padding: 10px 18px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+        }
+        
+        .dropdown button:hover {
+            background: #5649c0;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+        }
+        
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            right: 0;
+            top: 100%;
+            margin-top: 8px;
+            background-color: rgba(27, 27, 27, 0.95);
+            backdrop-filter: blur(10px);
+            min-width: 140px;
+            border-radius: 12px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+            overflow-y: auto;
+            max-height: 300px;
+            animation: dropdownFade 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            z-index: 101;
+        }
+        
+        @keyframes dropdownFade {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .dropdown-content button {
+            background: none;
+            color: #f0f0f0;
+            border: none;
+            padding: 12px 16px;
+            text-align: right;
+            width: 100%;
+            cursor: pointer;
+            border-radius: 0;
+            box-shadow: none;
+            font-weight: 400;
+            justify-content: flex-end;
+        }
+        
+        .dropdown-content button:hover {
+            background-color: rgba(255, 255, 255, 0.05);
+            transform: none;
+        }
+        
+        .dropdown-content button:first-child {
+            border-radius: 12px 12px 0 0;
+        }
+        
+        .dropdown-content button:last-child {
+            border-radius: 0 0 12px 12px;
+        }
+        
+        /* Search Section */
+        .search-container {
+            margin-bottom: 30px;
+            position: relative;
+        }
+        
+        .search-box {
+            width: 100%;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        
+        .search-input {
+            width: 100%;
+            padding: 14px 20px 14px 50px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(37, 37, 37, 0.7);
+            color: white;
+            outline: none;
+            font-size: 16px;
+            transition: all 0.3s;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+        }
+        
+        .search-input:focus {
+            border-color: #6c5ce7;
+            box-shadow: 0 0 0 2px rgba(108, 92, 231, 0.3);
+        }
+        
+        .search-input::placeholder {
+            color: #aaa;
+        }
+        
+        .search-icon {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #aaa;
+            font-size: 1.2rem;
+        }
+        
+        /* Dances Grid - Updated Design */
+        .dances-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            gap: 20px;
+            max-height: calc(100vh - 250px);
+            overflow-y: auto;
+            scroll-behavior: smooth;
+            padding: 10px 6px 10px 0;
+        }
+        
+        .dances-grid::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        .dances-grid::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 4px;
+        }
+        
+        .dances-grid::-webkit-scrollbar-thumb {
+            background: #6c5ce7;
+            border-radius: 4px;
+        }
+        
+        .dances-grid::-webkit-scrollbar-thumb:hover {
+            background: #5649c0;
+        }
+        
+        .dance-card {
+            background: #1a1a1a;
+            border-radius: 12px;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            cursor: pointer;
+            animation: fadeIn 0.5s ease;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .dance-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #6c5ce7, #e84393);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+        
+        .dance-card:hover {
+            background: #2b2b2b;
+            transform: translateY(-8px) scale(1.03);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+        }
+        
+        .dance-card:hover::before {
+            transform: scaleX(1);
+        }
+        
+        .dance-image-container {
+            position: relative;
+            width: 100%;
+            height: 120px;
+            overflow: hidden;
+            background: #000;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+        
+        .dance-image {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            transition: transform 0.5s ease;
+            padding: 8px;
+        }
+        
+        .dance-card:hover .dance-image {
+            transform: scale(1.05);
+        }
+        
+        .dance-info {
+            padding: 0;
+            text-align: center;
+            width: 100%;
+        }
+        
+        .dance-name {
+            font-size: 0.95rem;
+            color: #f0f0f0;
+            margin-bottom: 8px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            font-weight: 500;
+        }
+        
+        .dance-id {
+            font-size: 0.8rem;
+            color: #aaa;
+            margin-top: 4px;
+            font-weight: 500;
+            text-align: center;
+            word-break: break-all;
+        }
+        
+        /* Modal - Updated Design */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            padding: 20px;
+            backdrop-filter: blur(5px);
+            animation: modalFadeIn 0.3s ease;
+        }
+        
+        @keyframes modalFadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .modal-overlay.active {
+            display: flex;
+        }
+        
+        .modal-content {
+            background: #1e1e1e;
+            padding: 30px;
+            border-radius: 12px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            animation: modalSlideIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        
+        @keyframes modalSlideIn {
+            from {
+                transform: scale(0.9) translateY(20px);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1) translateY(0);
+                opacity: 1;
+            }
+        }
+        
+        .modal-content::-webkit-scrollbar {
+            width: 6px;
+        }
+        
+        .modal-content::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 3px;
+        }
+        
+        .modal-content::-webkit-scrollbar-thumb {
+            background: #6c5ce7;
+            border-radius: 3px;
+        }
+        
+        .modal-content::-webkit-scrollbar-thumb:hover {
+            background: #5649c0;
+        }
+        
+        .modal-header {
+            margin-bottom: 25px;
+        }
+        
+        .modal-title {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            color: #f0f0f0;
+            font-size: 1.8rem;
+            font-weight: 600;
+        }
+        
+        .selected-dance-info {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+        
+        .selected-dance-image {
+            width: 120px;
+            height: 120px;
+            border-radius: 12px;
+            object-fit: contain;
+            background: #000;
+            padding: 10px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+        }
+        
+        .selected-dance-text {
+            text-align: right;
+        }
+        
+        .selected-dance-text h3 {
+            color: #f0f0f0;
+            font-size: 1.4rem;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        
+        .selected-dance-text p {
+            color: #aaa;
+            font-weight: 500;
+            font-size: 1rem;
+        }
+        
+        .modal-body {
+            padding: 0;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+            text-align: right;
+        }
+        
+        .form-label {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #f0f0f0;
+            font-size: 1.1rem;
+            font-weight: 500;
+            margin-bottom: 15px;
+            justify-content: flex-end;
+        }
+        
+        .player-inputs {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .input-with-icon {
+            position: relative;
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 14px 45px 14px 14px;
+            background: rgba(27, 27, 27, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            color: #f0f0f0;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+        
+        .form-input:focus {
+            outline: none;
+            border-color: #6c5ce7;
+            box-shadow: 0 0 0 2px rgba(108, 92, 231, 0.3);
+            background: rgba(27, 27, 27, 0.9);
+        }
+        
+        .input-icon {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #aaa;
+        }
+        
+        .add-player-btn {
+            width: 100%;
+            padding: 14px;
+            background: rgba(108, 92, 231, 0.1);
+            color: #6c5ce7;
+            border: 2px dashed #6c5ce7;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .add-player-btn:hover:not(:disabled) {
+            background: rgba(108, 92, 231, 0.2);
+            border-style: solid;
+        }
+        
+        .add-player-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        .server-info {
+            background: rgba(108, 92, 231, 0.1);
+            border: 1px solid #6c5ce7;
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+            margin-top: 10px;
+        }
+        
+        .server-name {
+            color: #f0f0f0;
+            font-weight: 500;
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .server-desc {
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+        
+        /* Loading */
+        .loading {
+            text-align: center;
+            padding: 30px 0;
+            display: none;
+        }
+        
+        .loading.active {
+            display: block;
+        }
+        
+        .spinner {
+            border: 4px solid rgba(255, 255, 255, 0.1);
+            border-top: 4px solid #6c5ce7;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        .loading-text {
+            color: #f0f0f0;
+            font-size: 1.2rem;
+            font-weight: 500;
+        }
+        
+        /* Result Animations */
+        .result-animation {
+            text-align: center;
+            padding: 40px 20px;
+            display: none;
+        }
+        
+        .result-animation.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .success-animation {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 25px;
+            position: relative;
+        }
+        
+        .success-checkmark {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            display: block;
+            stroke-width: 5;
+            stroke: #00b894;
+            stroke-miterlimit: 10;
+            margin: 0 auto;
+            animation: fill-success .4s ease-in-out .4s forwards, scale-success .3s ease-in-out .9s both;
+        }
+        
+        .success-checkmark__circle {
+            stroke-dasharray: 166;
+            stroke-dashoffset: 166;
+            stroke-width: 5;
+            stroke-miterlimit: 10;
+            stroke: #00b894;
+            fill: none;
+            animation: stroke-success 0.6s cubic-bezier(0.65, 0, 0.45, 1) forwards;
+        }
+        
+        .success-checkmark__check {
+            transform-origin: 50% 50%;
+            stroke-dasharray: 48;
+            stroke-dashoffset: 48;
+            stroke-width: 5;
+            stroke-linecap: round;
+            stroke-miterlimit: 10;
+            stroke: #00b894;
+            fill: none;
+            animation: stroke-success 0.3s cubic-bezier(0.65, 0, 0.45, 1) 0.8s forwards;
+        }
+        
+        @keyframes stroke-success {
+            100% { stroke-dashoffset: 0; }
+        }
+        
+        @keyframes scale-success {
+            0%, 100% { transform: none; }
+            50% { transform: scale3d(1.1, 1.1, 1); }
+        }
+        
+        @keyframes fill-success {
+            100% { box-shadow: inset 0px 0px 0px 120px rgba(0, 184, 148, 0.1); }
+        }
+        
+        .error-animation {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 25px;
+            position: relative;
+        }
+        
+        .error-cross {
+            width: 100px;
+            height: 100px;
+            position: relative;
+            animation: shake 0.5s ease-in-out;
+        }
+        
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+            20%, 40%, 60%, 80% { transform: translateX(5px); }
+        }
+        
+        .error-cross:before, .error-cross:after {
+            content: '';
+            position: absolute;
+            width: 100px;
+            height: 10px;
+            background-color: #e74c3c;
+            border-radius: 5px;
+            top: 45px;
+            right: 0;
+        }
+        
+        .error-cross:before {
+            transform: rotate(45deg);
+        }
+        
+        .error-cross:after {
+            transform: rotate(-45deg);
+        }
+        
+        .result-message {
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+        
+        .success-message {
+            color: #00b894;
+        }
+        
+        .error-message {
+            color: #e74c3c;
+        }
+        
+        .result-details {
+            color: #aaa;
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+        
+        /* Buttons */
+        .actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        
+        .btn {
+            flex: 1;
+            padding: 16px;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 500;
+            cursor: pointer;
+            border: none;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            letter-spacing: 0.5px;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #6c5ce7, #5649c0);
+            color: white;
+            box-shadow: 0 5px 20px rgba(108, 92, 231, 0.4);
+        }
+        
+        .btn-primary:hover:not(:disabled) {
+            background: linear-gradient(135deg, #5649c0, #6c5ce7);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(108, 92, 231, 0.6);
+        }
+        
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: #f0f0f0;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: #f0f0f0;
+            transform: translateY(-2px);
+        }
+        
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+        
+        /* Footer */
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 25px;
+            opacity: 0.9;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(24, 24, 24, 0.7);
+            border-radius: 10px;
+            color: #aaa;
+        }
+        
+        .copyright {
+            color: #aaa;
+            font-size: 1rem;
+            margin-bottom: 10px;
+        }
+        
+        .year {
+            color: #6c5ce7;
+            font-weight: 600;
+        }
+        
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            grid-column: 1 / -1;
+        }
+        
+        .empty-state h3 {
+            font-size: 1.5rem;
+            color: #f0f0f0;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+        
+        .empty-state p {
+            font-size: 1rem;
+            color: #aaa;
+            margin: 0;
+        }
+        
+        /* Pagination */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 30px;
+            gap: 8px;
+        }
+        
+        .pagination button {
+            background: rgba(39, 39, 39, 0.7);
+            color: white;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+            min-width: 44px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+        }
+        
+        .pagination button.active {
+            background: #6c5ce7;
+            box-shadow: 0 0 0 2px rgba(108, 92, 231, 0.3);
+        }
+        
+        .pagination button:hover:not(.active) {
+            background: rgba(58, 58, 58, 0.7);
+            transform: translateY(-2px);
+        }
+        
+        .pagination button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .dances-grid {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            }
+        }
+        
+        @media (max-width: 992px) {
+            .dances-grid {
+                grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+                gap: 15px;
+            }
+            
+            .player-inputs {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .dances-grid {
+                grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+            }
+            
+            .actions {
+                flex-direction: column;
+            }
+            
+            .modal-content {
+                max-width: 95%;
+                padding: 20px;
+            }
+            
+            .selected-dance-info {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            header h1 {
+                font-size: 1.2rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .dances-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .modal-body {
+                padding: 0;
+            }
+            
+            .modal-content {
+                padding: 15px;
+            }
+            
+            .dance-image-container {
+                height: 100px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="matrix-bg" id="matrix"></div>
+    
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-fire"></i>
+            </div>
+            <h1>D5M TEAM - مرسل رقصات فري فاير</h1>
+            <div class="dropdown">
+                <button onclick="toggleDropdown()">
+                    <span id="dropdownText">الكل</span>
+                    <span>▼</span>
+                </button>
+                <div id="obDropdown" class="dropdown-content"></div>
+            </div>
+        </header>
+        
+        <div class="search-container">
+            <div class="search-box">
+                <input type="text" class="search-input" id="searchInput" placeholder="ابحث عن رقصة بالإسم أو رقم الرقصة...">
+                <i class="fas fa-search search-icon"></i>
+            </div>
+        </div>
+        
+        <div class="dances-grid" id="dancesGrid">
+            <!-- سيتم تحميل الرقصات هنا -->
+        </div>
+        
+        <div class="pagination" id="pagination"></div>
+        
+        <footer>
+            <p class="copyright">© <span class="year">2024</span> D5M TEAM - مرسل رقصات فري فاير</p>
+            <p class="copyright">جميع الحقوق محفوظة | أداة آمنة 100%</p>
+        </footer>
+    </div>
+    
+    <!-- Modal الإرسال -->
+    <div class="modal-overlay" id="sendModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">
+                    <i class="fas fa-paper-plane"></i>
+                    إرسال الرقصة
+                </h2>
+            </div>
+            
+            <div class="selected-dance-info" id="selectedDanceInfo">
+                <!-- معلومات الرقصة المحددة -->
+            </div>
+            
+            <div class="modal-body">
+                <!-- نموذج الإرسال -->
+                <div id="sendForm">
+                    <div class="form-group">
+                        <label class="form-label">
+                            <i class="fas fa-users"></i>
+                            معرفات اللاعبين (1-4 لاعبين)
+                        </label>
+                        <div class="player-inputs" id="playerInputs">
+                            <div class="input-with-icon">
+                                <input type="text" class="form-input" id="player1" placeholder="معرف اللاعب 1" maxlength="10" inputmode="numeric">
+                                <i class="fas fa-user input-icon"></i>
+                            </div>
+                        </div>
+                        <button class="add-player-btn" id="addPlayerBtn">
+                            <i class="fas fa-plus-circle"></i>
+                            إضافة لاعب آخر
+                        </button>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">
+                            <i class="fas fa-key"></i>
+                            كود الفريق (Team Code)
+                        </label>
+                        <div class="input-with-icon">
+                            <input type="text" class="form-input" id="teamCode" placeholder="أدخل كود الفريق" inputmode="numeric" required>
+                            <i class="fas fa-users-cog input-icon"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">
+                            <i class="fas fa-server"></i>
+                            السيرفر
+                        </label>
+                        <div class="server-info">
+                            <div class="server-name">
+                                <i class="fas fa-globe-asia"></i>
+                                الشرق الأوسط (ME)
+                            </div>
+                            <div class="server-desc">السيرفر المضاف تلقائيًا في رابط الإرسال</div>
+                        </div>
+                    </div>
+                    
+                    <div class="loading" id="loading">
+                        <div class="spinner"></div>
+                        <p class="loading-text">جاري إرسال الرقصة...</p>
+                    </div>
+                    
+                    <div class="actions">
+                        <button class="btn btn-secondary" id="cancelBtn">
+                            <i class="fas fa-times"></i>
+                            إلغاء
+                        </button>
+                        <button class="btn btn-primary" id="sendBtn">
+                            <i class="fas fa-paper-plane"></i>
+                            إرسال الرقصة
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- نتيجة النجاح -->
+                <div class="result-animation" id="successAnimation">
+                    <div class="success-animation">
+                        <svg class="success-checkmark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52">
+                            <circle class="success-checkmark__circle" cx="26" cy="26" r="25" fill="none"/>
+                            <path class="success-checkmark__check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8"/>
+                        </svg>
+                    </div>
+                    <h3 class="result-message success-message">تم الإرسال بنجاح!</h3>
+                    <p class="result-details" id="successDetails"></p>
+                    <button class="btn btn-primary" id="successCloseBtn">
+                        <i class="fas fa-check"></i>
+                        تم
+                    </button>
+                </div>
+                
+                <!-- نتيجة الفشل -->
+                <div class="result-animation" id="errorAnimation">
+                    <div class="error-animation">
+                        <div class="error-cross"></div>
+                    </div>
+                    <h3 class="result-message error-message">فشل الإرسال!</h3>
+                    <p class="result-details" id="errorDetails"></p>
+                    <div class="actions">
+                        <button class="btn btn-secondary" id="errorRetryBtn">
+                            <i class="fas fa-redo"></i>
+                            إعادة المحاولة
+                        </button>
+                        <button class="btn btn-primary" id="errorCloseBtn">
+                            <i class="fas fa-times"></i>
+                            إغلاق
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // بيانات الرقصات من JSON الجديد
+        const dancesData = [
+  {
+    "emote_name": "Hello!",
+    "emote_id": "909000001",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909000001.png"
+  },
+  {
+    "emote_name": "Applause",
+    "emote_id": "909000002",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909000002.png"
+  },
+  {
+    "emote_name": "Dab",
+    "emote_id": "909000003",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909000003.png"
+  },
+  {
+    "emote_name": "Arm Wave",
+    "emote_id": "909000004",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909000004.png"
+  },
+  {
+    "emote_name": "Challenge On!",
+    "emote_id": "909000005",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909000005.png"
+  },
+  {
+    "emote_name": "Shimmy",
+    "emote_id": "909000006",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909000006.png"
+  },
+  {
+    "emote_name": "Fancy Hands",
+    "emote_id": "909000007",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909000007.png"
+  },
+  {
+    "emote_name": "One-Finger Pushup",
+    "emote_id": "909000008",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909000008.png"
+  },
+  {
+    "emote_name": "Top Scorer",
+    "emote_id": "909000009",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909000009.png"
+  },
+  {
+    "emote_name": "Sii!",
+    "emote_id": "909000010",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909000010.png"
+  },
+  {
+    "emote_name": "The Victor",
+    "emote_id": "909000011",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909000011.png"
+  },
+  {
+    "emote_name": "Bhangra",
+    "emote_id": "909000012",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909000012.png"
+  },
+  {
+    "emote_name": "Bring it On!",
+    "emote_id": "909000013",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909000013.png"
+  },
+  {
+    "emote_name": "Kongfu",
+    "emote_id": "909000014",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909000014.png"
+  },
+  {
+    "emote_name": "Death glare",
+    "emote_id": "909000015",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909000015.png"
+  },
+  {
+    "emote_name": "LOL",
+    "emote_id": "909000016",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909000016.png"
+  },
+  {
+    "emote_name": "Party Dance",
+    "emote_id": "909000017",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909000017.png"
+  },
+  {
+    "emote_name": "Shake It Up",
+    "emote_id": "909000018",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909000018.png"
+  },
+  {
+    "emote_name": "Wiggle Walk",
+    "emote_id": "909000019",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909000019.png"
+  },
+  {
+    "emote_name": "Moon Flip",
+    "emote_id": "909000020",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909000020.png"
+  },
+  {
+    "emote_name": "Shake With Me",
+    "emote_id": "909000021",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909000021.png"
+  },
+  {
+    "emote_name": "Threaten",
+    "emote_id": "909000022",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909000022.png"
+  },
+  {
+    "emote_name": "Dangerous Game",
+    "emote_id": "909000023",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909000023.png"
+  },
+  {
+    "emote_name": "Baby Shark",
+    "emote_id": "909000024",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909000024.png"
+  },
+  {
+    "emote_name": "Provoke",
+    "emote_id": "909000025",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909000025.png"
+  },
+  {
+    "emote_name": "Top DJ",
+    "emote_id": "909000026",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909000026.png"
+  },
+  {
+    "emote_name": "Booyah Dance",
+    "emote_id": "909000027",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909000027.png"
+  },
+  {
+    "emote_name": "Victory Spin",
+    "emote_id": "909000028",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909000028.png"
+  },
+  {
+    "emote_name": "Ninja Pose",
+    "emote_id": "909000029",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909000029.png"
+  },
+  {
+    "emote_name": "Flame Swagger",
+    "emote_id": "909000031",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909000031.png"
+  },
+  {
+    "emote_name": "Power of Money",
+    "emote_id": "909000032",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909000032.png"
+  },
+  {
+    "emote_name": "Cobra Strike",
+    "emote_id": "909000033",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909000033.png"
+  },
+  {
+    "emote_name": "FFWS Throne",
+    "emote_id": "909000034",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909000034.png"
+  },
+  {
+    "emote_name": "Doggie Dance",
+    "emote_id": "909000035",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909000035.png"
+  },
+  {
+    "emote_name": "Eat My Dust",
+    "emote_id": "909000036",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909000036.png"
+  },
+  {
+    "emote_name": "FFWC Throne",
+    "emote_id": "909000037",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909000037.png"
+  },
+  {
+    "emote_name": "Pirate's Flag",
+    "emote_id": "909000038",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909000038.png"
+  },
+  {
+    "emote_name": "Flowers of Love",
+    "emote_id": "909000039",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909000039.png"
+  },
+  {
+    "emote_name": "Cobra Dance",
+    "emote_id": "909000040",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909000040.png"
+  },
+  {
+    "emote_name": "Hello!",
+    "emote_id": "909000041",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909000041.png"
+  },
+  {
+    "emote_name": "Applause",
+    "emote_id": "909000042",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909000042.png"
+  },
+  {
+    "emote_name": "Dab",
+    "emote_id": "909000043",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909000043.png"
+  },
+  {
+    "emote_name": "Arm Wave",
+    "emote_id": "909000044",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909000044.png"
+  },
+  {
+    "emote_name": "Challenge On!",
+    "emote_id": "909000045",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909000045.png"
+  },
+  {
+    "emote_name": "Shimmy",
+    "emote_id": "909000046",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909000046.png"
+  },
+  {
+    "emote_name": "Fancy Hands",
+    "emote_id": "909000047",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909000047.png"
+  },
+  {
+    "emote_name": "One-Finger Pushup",
+    "emote_id": "909000048",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909000048.png"
+  },
+  {
+    "emote_name": "Top Scorer",
+    "emote_id": "909000049",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909000049.png"
+  },
+  {
+    "emote_name": "The Victor",
+    "emote_id": "909000051",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909000051.png"
+  },
+  {
+    "emote_name": "Bhangra",
+    "emote_id": "909000052",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909000052.png"
+  },
+  {
+    "emote_name": "Bring it On!",
+    "emote_id": "909000053",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909000053.png"
+  },
+  {
+    "emote_name": "Kongfu",
+    "emote_id": "909000054",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909000054.png"
+  },
+  {
+    "emote_name": "Death glare",
+    "emote_id": "909000055",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909000055.png"
+  },
+  {
+    "emote_name": "LOL",
+    "emote_id": "909000056",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909000056.png"
+  },
+  {
+    "emote_name": "Party Dance",
+    "emote_id": "909000057",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909000057.png"
+  },
+  {
+    "emote_name": "Shake It Up",
+    "emote_id": "909000058",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909000058.png"
+  },
+  {
+    "emote_name": "Wiggle Walk",
+    "emote_id": "909000059",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909000059.png"
+  },
+  {
+    "emote_name": "Moon Flip",
+    "emote_id": "909000060",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909000060.png"
+  },
+  {
+    "emote_name": "Shake With Me",
+    "emote_id": "909000061",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909000061.png"
+  },
+  {
+    "emote_name": "Threaten",
+    "emote_id": "909000062",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909000062.png"
+  },
+  {
+    "emote_name": "Dangerous Game",
+    "emote_id": "909000063",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909000063.png"
+  },
+  {
+    "emote_name": "Baby Shark",
+    "emote_id": "909000064",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909000064.png"
+  },
+  {
+    "emote_name": "Provoke",
+    "emote_id": "909000065",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909000065.png"
+  },
+  {
+    "emote_name": "Top DJ",
+    "emote_id": "909000066",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909000066.png"
+  },
+  {
+    "emote_name": "Booyah Dance",
+    "emote_id": "909000067",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909000067.png"
+  },
+  {
+    "emote_name": "Victory Spin",
+    "emote_id": "909000068",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909000068.png"
+  },
+  {
+    "emote_name": "Ninja Pose",
+    "emote_id": "909000069",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909000069.png"
+  },
+  {
+    "emote_name": "Cyber Flex",
+    "emote_id": "909000070",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909000070.png"
+  },
+  {
+    "emote_name": "Cobra Dance",
+    "emote_id": "909000071",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909000071.png"
+  },
+  {
+    "emote_name": "Power of Money",
+    "emote_id": "909000072",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909000072.png"
+  },
+  {
+    "emote_name": "Cobra Strike",
+    "emote_id": "909000073",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909000073.png"
+  },
+  {
+    "emote_name": "FFWS Throne",
+    "emote_id": "909000074",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909000074.png"
+  },
+  {
+    "emote_name": "Doggie Dance",
+    "emote_id": "909000075",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909000075.png"
+  },
+  {
+    "emote_name": "Eat My Dust",
+    "emote_id": "909000076",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909000076.png"
+  },
+  {
+    "emote_name": "FFWC Throne",
+    "emote_id": "909000077",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909000077.png"
+  },
+  {
+    "emote_name": "Pirate's Flag",
+    "emote_id": "909000078",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909000078.png"
+  },
+  {
+    "emote_name": "Flowers of Love",
+    "emote_id": "909000079",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909000079.png"
+  },
+  {
+    "emote_name": "Cobra Dance",
+    "emote_id": "909000080",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909000080.png"
+  },
+  {
+    "emote_name": "Hello!",
+    "emote_id": "909000081",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909000081.png"
+  },
+  {
+    "emote_name": "Applause",
+    "emote_id": "909000082",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909000082.png"
+  },
+  {
+    "emote_name": "Dab",
+    "emote_id": "909000083",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909000083.png"
+  },
+  {
+    "emote_name": "Arm Wave",
+    "emote_id": "909000084",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909000084.png"
+  },
+  {
+    "emote_name": "Challenge On!",
+    "emote_id": "909000085",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909000085.png"
+  },
+  {
+    "emote_name": "Shimmy",
+    "emote_id": "909000086",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909000086.png"
+  },
+  {
+    "emote_name": "Fancy Hands",
+    "emote_id": "909000087",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909000087.png"
+  },
+  {
+    "emote_name": "One-Finger Pushup",
+    "emote_id": "909000088",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909000088.png"
+  },
+  {
+    "emote_name": "Top Scorer",
+    "emote_id": "909000089",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909000089.png"
+  },
+  {
+    "emote_name": "Sii!",
+    "emote_id": "909000090",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909000090.png"
+  },
+  {
+    "emote_name": "The Victor",
+    "emote_id": "909000091",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909000091.png"
+  },
+  {
+    "emote_name": "Bhangra",
+    "emote_id": "909000092",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909000092.png"
+  },
+  {
+    "emote_name": "Bring it On!",
+    "emote_id": "909000093",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909000093.png"
+  },
+  {
+    "emote_name": "Kongfu",
+    "emote_id": "909000094",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909000094.png"
+  },
+  {
+    "emote_name": "Death glare",
+    "emote_id": "909000095",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909000095.png"
+  },
+  {
+    "emote_name": "LOL",
+    "emote_id": "909000096",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909000096.png"
+  },
+  {
+    "emote_name": "Party Dance",
+    "emote_id": "909000097",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909000097.png"
+  },
+  {
+    "emote_name": "Shake It Up",
+    "emote_id": "909000098",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909000098.png"
+  },
+  {
+    "emote_name": "Wiggle Walk",
+    "emote_id": "909000099",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909000099.png"
+  },
+  {
+    "emote_name": "Moon Flip",
+    "emote_id": "909000100",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909000100.png"
+  },
+  {
+    "emote_name": "Shake With Me",
+    "emote_id": "909000101",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909000101.png"
+  },
+  {
+    "emote_name": "Threaten",
+    "emote_id": "909000102",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909000102.png"
+  },
+  {
+    "emote_name": "Dangerous Game",
+    "emote_id": "909000103",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909000103.png"
+  },
+  {
+    "emote_name": "Baby Shark",
+    "emote_id": "909000104",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909000104.png"
+  },
+  {
+    "emote_name": "Provoke",
+    "emote_id": "909000105",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909000105.png"
+  },
+  {
+    "emote_name": "Top DJ",
+    "emote_id": "909000106",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909000106.png"
+  },
+  {
+    "emote_name": "Booyah Dance",
+    "emote_id": "909000107",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909000107.png"
+  },
+  {
+    "emote_name": "Victory Spin",
+    "emote_id": "909000108",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909000108.png"
+  },
+  {
+    "emote_name": "Ninja Pose",
+    "emote_id": "909000109",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909000109.png"
+  },
+  {
+    "emote_name": "Cyber Flex",
+    "emote_id": "909000110",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909000110.png"
+  },
+  {
+    "emote_name": "Flame Swagger",
+    "emote_id": "909000111",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909000111.png"
+  },
+  {
+    "emote_name": "Power of Money",
+    "emote_id": "909000112",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909000112.png"
+  },
+  {
+    "emote_name": "Cobra Strike",
+    "emote_id": "909000113",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909000113.png"
+  },
+  {
+    "emote_name": "FFWS Throne",
+    "emote_id": "909000114",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909000114.png"
+  },
+  {
+    "emote_name": "Doggie Dance",
+    "emote_id": "909000115",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909000115.png"
+  },
+  {
+    "emote_name": "Eat My Dust",
+    "emote_id": "909000116",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909000116.png"
+  },
+  {
+    "emote_name": "FFWC Throne",
+    "emote_id": "909000117",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909000117.png"
+  },
+  {
+    "emote_name": "Pirate's Flag",
+    "emote_id": "909000118",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909000118.png"
+  },
+  {
+    "emote_name": "Flowers of Love",
+    "emote_id": "909000119",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909000119.png"
+  },
+  {
+    "emote_name": "Cobra Dance",
+    "emote_id": "909000120",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909000120.png"
+  },
+  {
+    "emote_name": "Hello!",
+    "emote_id": "909000121",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909000121.png"
+  },
+  {
+    "emote_name": "Applause",
+    "emote_id": "909000122",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909000122.png"
+  },
+  {
+    "emote_name": "Dab",
+    "emote_id": "909000123",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909000123.png"
+  },
+  {
+    "emote_name": "Arm Wave",
+    "emote_id": "909000124",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909000124.png"
+  },
+  {
+    "emote_name": "Challenge On!",
+    "emote_id": "909000125",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909000125.png"
+  },
+  {
+    "emote_name": "Shimmy",
+    "emote_id": "909000126",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909000126.png"
+  },
+  {
+    "emote_name": "Fancy Hands",
+    "emote_id": "909000127",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909000127.png"
+  },
+  {
+    "emote_name": "One-Finger Pushup",
+    "emote_id": "909000128",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909000128.png"
+  },
+  {
+    "emote_name": "Top Scorer",
+    "emote_id": "909000129",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909000129.png"
+  },
+  {
+    "emote_name": "Sii!",
+    "emote_id": "909000130",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909000130.png"
+  },
+  {
+    "emote_name": "The Victor",
+    "emote_id": "909000131",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909000131.png"
+  },
+  {
+    "emote_name": "Bhangra",
+    "emote_id": "909000132",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909000132.png"
+  },
+  {
+    "emote_name": "Bring it On!",
+    "emote_id": "909000133",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909000133.png"
+  },
+  {
+    "emote_name": "Kongfu",
+    "emote_id": "909000134",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909000134.png"
+  },
+  {
+    "emote_name": "Death glare",
+    "emote_id": "909000135",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909000135.png"
+  },
+  {
+    "emote_name": "LOL",
+    "emote_id": "909000136",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909000136.png"
+  },
+  {
+    "emote_name": "Party Dance",
+    "emote_id": "909000137",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909000137.png"
+  },
+  {
+    "emote_name": "Shake It Up",
+    "emote_id": "909000138",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909000138.png"
+  },
+  {
+    "emote_name": "Wiggle Walk",
+    "emote_id": "909000139",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909000139.png"
+  },
+  {
+    "emote_name": "Moon Flip",
+    "emote_id": "909000140",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909000140.png"
+  },
+  {
+    "emote_name": "Shake With Me",
+    "emote_id": "909000141",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909000141.png"
+  },
+  {
+    "emote_name": "Threaten",
+    "emote_id": "909000142",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909000142.png"
+  },
+  {
+    "emote_name": "Dangerous Game",
+    "emote_id": "909000143",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909000143.png"
+  },
+  {
+    "emote_name": "Baby Shark",
+    "emote_id": "909000144",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909000144.png"
+  },
+  {
+    "emote_name": "Provoke",
+    "emote_id": "909000145",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909000145.png"
+  },
+  {
+    "emote_name": "Cyber Flex",
+    "emote_id": "909000150",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909000150.png"
+  },
+  {
+    "emote_name": "Hello!",
+    "emote_id": "909033001",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909033001.png"
+  },
+  {
+    "emote_name": "Applause",
+    "emote_id": "909033002",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909033002.png"
+  },
+  {
+    "emote_name": "Dab",
+    "emote_id": "909033003",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909033003.png"
+  },
+  {
+    "emote_name": "Arm Wave",
+    "emote_id": "909033004",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909033004.png"
+  },
+  {
+    "emote_name": "Challenge On!",
+    "emote_id": "909033005",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909033005.png"
+  },
+  {
+    "emote_name": "Shimmy",
+    "emote_id": "909033006",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909033006.png"
+  },
+  {
+    "emote_name": "Fancy Hands",
+    "emote_id": "909033007",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909033007.png"
+  },
+  {
+    "emote_name": "One-Finger Pushup",
+    "emote_id": "909033008",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909033008.png"
+  },
+  {
+    "emote_name": "Top Scorer",
+    "emote_id": "909033009",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909033009.png"
+  },
+  {
+    "emote_name": "Sii!",
+    "emote_id": "909033010",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909033010.png"
+  },
+  {
+    "emote_name": "Hello!",
+    "emote_id": "909034001",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909034001.png"
+  },
+  {
+    "emote_name": "Applause",
+    "emote_id": "909034002",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909034002.png"
+  },
+  {
+    "emote_name": "Dab",
+    "emote_id": "909034003",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909034003.png"
+  },
+  {
+    "emote_name": "Arm Wave",
+    "emote_id": "909034004",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909034004.png"
+  },
+  {
+    "emote_name": "Challenge On!",
+    "emote_id": "909034005",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909034005.png"
+  },
+  {
+    "emote_name": "Shimmy",
+    "emote_id": "909034006",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909034006.png"
+  },
+  {
+    "emote_name": "Fancy Hands",
+    "emote_id": "909034007",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909034007.png"
+  },
+  {
+    "emote_name": "One-Finger Pushup",
+    "emote_id": "909034008",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909034008.png"
+  },
+  {
+    "emote_name": "Top Scorer",
+    "emote_id": "909034009",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909034009.png"
+  },
+  {
+    "emote_name": "Sii!",
+    "emote_id": "909034010",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909034010.png"
+  },
+  {
+    "emote_name": "The Victor",
+    "emote_id": "909034011",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909034011.png"
+  },
+  {
+    "emote_name": "Bhangra",
+    "emote_id": "909034012",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909034012.png"
+  },
+  {
+    "emote_name": "Bring it On!",
+    "emote_id": "909034013",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909034013.png"
+  },
+  {
+    "emote_name": "Kongfu",
+    "emote_id": "909034014",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909034014.png"
+  },
+  {
+    "emote_name": "Hello!",
+    "emote_id": "909035001",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909035001.png"
+  },
+  {
+    "emote_name": "Applause",
+    "emote_id": "909035002",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909035002.png"
+  },
+  {
+    "emote_name": "Dab",
+    "emote_id": "909035003",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909035003.png"
+  },
+  {
+    "emote_name": "Arm Wave",
+    "emote_id": "909035004",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909035004.png"
+  },
+  {
+    "emote_name": "Challenge On!",
+    "emote_id": "909035005",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909035005.png"
+  },
+  {
+    "emote_name": "Shimmy",
+    "emote_id": "909035006",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909035006.png"
+  },
+  {
+    "emote_name": "Fancy Hands",
+    "emote_id": "909035007",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909035007.png"
+  },
+  {
+    "emote_name": "One-Finger Pushup",
+    "emote_id": "909035008",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909035008.png"
+  },
+  {
+    "emote_name": "Top Scorer",
+    "emote_id": "909035009",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909035009.png"
+  },
+  {
+    "emote_name": "Sii!",
+    "emote_id": "909035010",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909035010.png"
+  },
+  {
+    "emote_name": "The Victor",
+    "emote_id": "909035011",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909035011.png"
+  },
+  {
+    "emote_name": "Bhangra",
+    "emote_id": "909035012",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909035012.png"
+  },
+  {
+    "emote_name": "Bring it On!",
+    "emote_id": "909035013",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909035013.png"
+  },
+  {
+    "emote_name": "Kongfu",
+    "emote_id": "909035014",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909035014.png"
+  },
+  {
+    "emote_name": "Death glare",
+    "emote_id": "909035015",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909035015.png"
+  },
+  {
+    "emote_name": "Hello!",
+    "emote_id": "909036001",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909036001.png"
+  },
+  {
+    "emote_name": "Applause",
+    "emote_id": "909036002",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909036002.png"
+  },
+  {
+    "emote_name": "Dab",
+    "emote_id": "909036003",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909036003.png"
+  },
+  {
+    "emote_name": "Arm Wave",
+    "emote_id": "909036004",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909036004.png"
+  },
+  {
+    "emote_name": "Challenge On!",
+    "emote_id": "909036005",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909036005.png"
+  },
+  {
+    "emote_name": "Shimmy",
+    "emote_id": "909036006",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909036006.png"
+  },
+  {
+    "emote_name": "One-Finger Pushup",
+    "emote_id": "909036008",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909036008.png"
+  },
+  {
+    "emote_name": "Top Scorer",
+    "emote_id": "909036009",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909036009.png"
+  },
+  {
+    "emote_name": "Sii!",
+    "emote_id": "909036010",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909036010.png"
+  },
+  {
+    "emote_name": "The Victor",
+    "emote_id": "909036011",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909036011.png"
+  },
+  {
+    "emote_name": "Bhangra",
+    "emote_id": "909036012",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909036012.png"
+  },
+  {
+    "emote_name": "Kongfu",
+    "emote_id": "909036014",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909036014.png"
+  },
+  {
+    "emote_name": "Hello!",
+    "emote_id": "909037001",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909037001.png"
+  },
+  {
+    "emote_name": "Applause",
+    "emote_id": "909037002",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909037002.png"
+  },
+  {
+    "emote_name": "Dab",
+    "emote_id": "909037003",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909037003.png"
+  },
+  {
+    "emote_name": "Arm Wave",
+    "emote_id": "909037004",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909037004.png"
+  },
+  {
+    "emote_name": "Challenge On!",
+    "emote_id": "909037005",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909037005.png"
+  },
+  {
+    "emote_name": "Shimmy",
+    "emote_id": "909037006",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909037006.png"
+  },
+  {
+    "emote_name": "Fancy Hands",
+    "emote_id": "909037007",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909037007.png"
+  },
+  {
+    "emote_name": "One-Finger Pushup",
+    "emote_id": "909037008",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909037008.png"
+  },
+  {
+    "emote_name": "Top Scorer",
+    "emote_id": "909037009",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909037009.png"
+  },
+  {
+    "emote_name": "Sii!",
+    "emote_id": "909037010",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909037010.png"
+  },
+  {
+    "emote_name": "The Victor",
+    "emote_id": "909037011",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909037011.png"
+  },
+  {
+    "emote_name": "Bhangra",
+    "emote_id": "909037012",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909037012.png"
+  },
+  {
+    "emote_name": "Hello!",
+    "emote_id": "909038001",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909038001.png"
+  },
+  {
+    "emote_name": "Applause",
+    "emote_id": "909038002",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909038002.png"
+  },
+  {
+    "emote_name": "Dab",
+    "emote_id": "909038003",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909038003.png"
+  },
+  {
+    "emote_name": "Arm Wave",
+    "emote_id": "909038004",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909038004.png"
+  },
+  {
+    "emote_name": "Challenge On!",
+    "emote_id": "909038005",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909038005.png"
+  },
+  {
+    "emote_name": "Shimmy",
+    "emote_id": "909038006",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909038006.png"
+  },
+  {
+    "emote_name": "One-Finger Pushup",
+    "emote_id": "909038008",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909038008.png"
+  },
+  {
+    "emote_name": "Top Scorer",
+    "emote_id": "909038009",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909038009.png"
+  },
+  {
+    "emote_name": "Sii!",
+    "emote_id": "909038010",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909038010.png"
+  },
+  {
+    "emote_name": "The Victor",
+    "emote_id": "909038011",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909038011.png"
+  },
+  {
+    "emote_name": "Bhangra",
+    "emote_id": "909038012",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909038012.png"
+  },
+  {
+    "emote_name": "Bring it On!",
+    "emote_id": "909038013",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909038013.png"
+  },
+  {
+    "emote_name": "Hello!",
+    "emote_id": "909039001",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909039001.png"
+  },
+  {
+    "emote_name": "Applause",
+    "emote_id": "909039002",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909039002.png"
+  },
+  {
+    "emote_name": "Dab",
+    "emote_id": "909039003",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909039003.png"
+  },
+  {
+    "emote_name": "Arm Wave",
+    "emote_id": "909039004",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909039004.png"
+  },
+  {
+    "emote_name": "Challenge On!",
+    "emote_id": "909039005",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909039005.png"
+  },
+  {
+    "emote_name": "Shimmy",
+    "emote_id": "909039006",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909039006.png"
+  },
+  {
+    "emote_name": "Fancy Hands",
+    "emote_id": "909039007",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909039007.png"
+  },
+  {
+    "emote_name": "One-Finger Pushup",
+    "emote_id": "909039008",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909039008.png"
+  },
+  {
+    "emote_name": "Top Scorer",
+    "emote_id": "909039009",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909039009.png"
+  },
+  {
+    "emote_name": "Sii!",
+    "emote_id": "909039010",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909039010.png"
+  },
+  {
+    "emote_name": "The Victor",
+    "emote_id": "909039011",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909039011.png"
+  },
+  {
+    "emote_name": "Bhangra",
+    "emote_id": "909039012",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909039012.png"
+  },
+  {
+    "emote_name": "Bring it On!",
+    "emote_id": "909039013",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909039013.png"
+  },
+  {
+    "emote_name": "Kongfu",
+    "emote_id": "909039014",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909039014.png"
+  },
+  {
+    "emote_name": "Hello!",
+    "emote_id": "909040001",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909040001.png"
+  },
+  {
+    "emote_name": "Applause",
+    "emote_id": "909040002",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909040002.png"
+  },
+  {
+    "emote_name": "Dab",
+    "emote_id": "909040003",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909040003.png"
+  },
+  {
+    "emote_name": "Arm Wave",
+    "emote_id": "909040004",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909040004.png"
+  },
+  {
+    "emote_name": "Challenge On!",
+    "emote_id": "909040005",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909040005.png"
+  },
+  {
+    "emote_name": "Shimmy",
+    "emote_id": "909040006",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909040006.png"
+  },
+  {
+    "emote_name": "One-Finger Pushup",
+    "emote_id": "909040008",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909040008.png"
+  },
+  {
+    "emote_name": "Top Scorer",
+    "emote_id": "909040009",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909040009.png"
+  },
+  {
+    "emote_name": "Sii!",
+    "emote_id": "909040010",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909040010.png"
+  },
+  {
+    "emote_name": "The Victor",
+    "emote_id": "909040011",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909040011.png"
+  },
+  {
+    "emote_name": "Bhangra",
+    "emote_id": "909040012",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909040012.png"
+  },
+  {
+    "emote_name": "Bring it On!",
+    "emote_id": "909040013",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909040013.png"
+  },
+  {
+    "emote_name": "Kongfu",
+    "emote_id": "909040014",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909040014.png"
+  },
+  {
+    "emote_name": "Hello!",
+    "emote_id": "909041001",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909041001.png"
+  },
+  {
+    "emote_name": "Applause",
+    "emote_id": "909041002",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909041002.png"
+  },
+  {
+    "emote_name": "Dab",
+    "emote_id": "909041003",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909041003.png"
+  },
+  {
+    "emote_name": "Arm Wave",
+    "emote_id": "909041004",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909041004.png"
+  },
+  {
+    "emote_name": "Challenge On!",
+    "emote_id": "909041005",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909041005.png"
+  },
+  {
+    "emote_name": "Shimmy",
+    "emote_id": "909041006",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909041006.png"
+  },
+  {
+    "emote_name": "Fancy Hands",
+    "emote_id": "909041007",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909041007.png"
+  },
+  {
+    "emote_name": "One-Finger Pushup",
+    "emote_id": "909041008",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909041008.png"
+  },
+  {
+    "emote_name": "Top Scorer",
+    "emote_id": "909041009",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909041009.png"
+  },
+  {
+    "emote_name": "Sii!",
+    "emote_id": "909041010",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909041010.png"
+  },
+  {
+    "emote_name": "The Victor",
+    "emote_id": "909041011",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909041011.png"
+  },
+  {
+    "emote_name": "Bhangra",
+    "emote_id": "909041012",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909041012.png"
+  },
+  {
+    "emote_name": "Bring it On!",
+    "emote_id": "909041013",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909041013.png"
+  },
+  {
+    "emote_name": "Kongfu",
+    "emote_id": "909041014",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909041014.png"
+  },
+  {
+    "emote_name": "Death glare",
+    "emote_id": "909041015",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909041015.png"
+  },
+  {
+    "emote_name": "Hello!",
+    "emote_id": "909042001",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909042001.png"
+  },
+  {
+    "emote_name": "Applause",
+    "emote_id": "909042002",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909042002.png"
+  },
+  {
+    "emote_name": "Dab",
+    "emote_id": "909042003",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909042003.png"
+  },
+  {
+    "emote_name": "Arm Wave",
+    "emote_id": "909042004",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909042004.png"
+  },
+  {
+    "emote_name": "Challenge On!",
+    "emote_id": "909042005",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909042005.png"
+  },
+  {
+    "emote_name": "Shimmy",
+    "emote_id": "909042006",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909042006.png"
+  },
+  {
+    "emote_name": "Fancy Hands",
+    "emote_id": "909042007",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909042007.png"
+  },
+  {
+    "emote_name": "One-Finger Pushup",
+    "emote_id": "909042008",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909042008.png"
+  },
+  {
+    "emote_name": "Top Scorer",
+    "emote_id": "909042009",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909042009.png"
+  },
+  {
+    "emote_name": "The Victor",
+    "emote_id": "909042011",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909042011.png"
+  },
+  {
+    "emote_name": "Bhangra",
+    "emote_id": "909042012",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909042012.png"
+  },
+  {
+    "emote_name": "Bring it On!",
+    "emote_id": "909042013",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909042013.png"
+  },
+  {
+    "emote_name": "LOL",
+    "emote_id": "909042016",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909042016.png"
+  },
+  {
+    "emote_name": "Party Dance",
+    "emote_id": "909042017",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909042017.png"
+  },
+  {
+    "emote_name": "Shake It Up",
+    "emote_id": "909042018",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909042018.png"
+  },
+  {
+    "emote_name": "Hello!",
+    "emote_id": "909043001",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909043001.png"
+  },
+  {
+    "emote_name": "Applause",
+    "emote_id": "909043002",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909043002.png"
+  },
+  {
+    "emote_name": "Dab",
+    "emote_id": "909043003",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909043003.png"
+  },
+  {
+    "emote_name": "Arm Wave",
+    "emote_id": "909043004",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909043004.png"
+  },
+  {
+    "emote_name": "Challenge On!",
+    "emote_id": "909043005",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909043005.png"
+  },
+  {
+    "emote_name": "Shimmy",
+    "emote_id": "909043006",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909043006.png"
+  },
+  {
+    "emote_name": "Fancy Hands",
+    "emote_id": "909043007",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909043007.png"
+  },
+  {
+    "emote_name": "One-Finger Pushup",
+    "emote_id": "909043008",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909043008.png"
+  },
+  {
+    "emote_name": "Top Scorer",
+    "emote_id": "909043009",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909043009.png"
+  },
+  {
+    "emote_name": "Sii!",
+    "emote_id": "909043010",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909043010.png"
+  },
+  {
+    "emote_name": "Bring it On!",
+    "emote_id": "909043013",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909043013.png"
+  },
+  {
+    "emote_name": "Hello!",
+    "emote_id": "909044001",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909044001.png"
+  },
+  {
+    "emote_name": "Applause",
+    "emote_id": "909044002",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909044002.png"
+  },
+  {
+    "emote_name": "Dab",
+    "emote_id": "909044003",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909044003.png"
+  },
+  {
+    "emote_name": "Arm Wave",
+    "emote_id": "909044004",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909044004.png"
+  },
+  {
+    "emote_name": "Challenge On!",
+    "emote_id": "909044005",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909044005.png"
+  },
+  {
+    "emote_name": "Shimmy",
+    "emote_id": "909044006",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909044006.png"
+  },
+  {
+    "emote_name": "Fancy Hands",
+    "emote_id": "909044007",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909044007.png"
+  },
+  {
+    "emote_name": "One-Finger Pushup",
+    "emote_id": "909044008",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909044008.png"
+  },
+  {
+    "emote_name": "Top Scorer",
+    "emote_id": "909044009",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909044009.png"
+  },
+  {
+    "emote_name": "Sii!",
+    "emote_id": "909044010",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909044010.png"
+  },
+  {
+    "emote_name": "The Victor",
+    "emote_id": "909044011",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909044011.png"
+  },
+  {
+    "emote_name": "Bhangra",
+    "emote_id": "909044012",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909044012.png"
+  },
+  {
+    "emote_name": "Death glare",
+    "emote_id": "909044015",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909044015.png"
+  },
+  {
+    "emote_name": "LOL",
+    "emote_id": "909044016",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909044016.png"
+  },
+  {
+    "emote_name": "Hello!",
+    "emote_id": "909045001",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909045001.png"
+  },
+  {
+    "emote_name": "Applause",
+    "emote_id": "909045002",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909045002.png"
+  },
+  {
+    "emote_name": "Dab",
+    "emote_id": "909045003",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909045003.png"
+  },
+  {
+    "emote_name": "Arm Wave",
+    "emote_id": "909045004",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909045004.png"
+  },
+  {
+    "emote_name": "Challenge On!",
+    "emote_id": "909045005",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909045005.png"
+  },
+  {
+    "emote_name": "Shimmy",
+    "emote_id": "909045006",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909045006.png"
+  },
+  {
+    "emote_name": "Fancy Hands",
+    "emote_id": "909045007",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909045007.png"
+  },
+  {
+    "emote_name": "One-Finger Pushup",
+    "emote_id": "909045008",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909045008.png"
+  },
+  {
+    "emote_name": "Top Scorer",
+    "emote_id": "909045009",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909045009.png"
+  },
+  {
+    "emote_name": "Sii!",
+    "emote_id": "909045010",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909045010.png"
+  },
+  {
+    "emote_name": "The Victor",
+    "emote_id": "909045011",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909045011.png"
+  },
+  {
+    "emote_name": "Bhangra",
+    "emote_id": "909045012",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909045012.png"
+  },
+  {
+    "emote_name": "Death glare",
+    "emote_id": "909045015",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909045015.png"
+  },
+  {
+    "emote_name": "LOL",
+    "emote_id": "909045016",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909045016.png"
+  },
+  {
+    "emote_name": "Party Dance",
+    "emote_id": "909045017",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909045017.png"
+  },
+  {
+    "emote_name": "Hello!",
+    "emote_id": "909046001",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909046001.png"
+  },
+  {
+    "emote_name": "Applause",
+    "emote_id": "909046002",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909046002.png"
+  },
+  {
+    "emote_name": "Dab",
+    "emote_id": "909046003",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909046003.png"
+  },
+  {
+    "emote_name": "Arm Wave",
+    "emote_id": "909046004",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909046004.png"
+  },
+  {
+    "emote_name": "Challenge On!",
+    "emote_id": "909046005",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909046005.png"
+  },
+  {
+    "emote_name": "Shimmy",
+    "emote_id": "909046006",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909046006.png"
+  },
+  {
+    "emote_name": "Fancy Hands",
+    "emote_id": "909046007",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909046007.png"
+  },
+  {
+    "emote_name": "One-Finger Pushup",
+    "emote_id": "909046008",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909046008.png"
+  },
+  {
+    "emote_name": "Top Scorer",
+    "emote_id": "909046009",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909046009.png"
+  },
+  {
+    "emote_name": "Sii!",
+    "emote_id": "909046010",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909046010.png"
+  },
+  {
+    "emote_name": "The Victor",
+    "emote_id": "909046011",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909046011.png"
+  },
+  {
+    "emote_name": "Bhangra",
+    "emote_id": "909046012",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909046012.png"
+  },
+  {
+    "emote_name": "Bring it On!",
+    "emote_id": "909046013",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909046013.png"
+  },
+  {
+    "emote_name": "Kongfu",
+    "emote_id": "909046014",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909046014.png"
+  },
+  {
+    "emote_name": "Death glare",
+    "emote_id": "909046015",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909046015.png"
+  },
+  {
+    "emote_name": "LOL",
+    "emote_id": "909046016",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909046016.png"
+  },
+  {
+    "emote_name": "Party Dance",
+    "emote_id": "909046017",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909046017.png"
+  },
+  {
+    "emote_name": "Hello!",
+    "emote_id": "909047001",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909047001.png"
+  },
+  {
+    "emote_name": "Applause",
+    "emote_id": "909047002",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909047002.png"
+  },
+  {
+    "emote_name": "Dab",
+    "emote_id": "909047003",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909047003.png"
+  },
+  {
+    "emote_name": "Arm Wave",
+    "emote_id": "909047004",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909047004.png"
+  },
+  {
+    "emote_name": "Challenge On!",
+    "emote_id": "909047005",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909047005.png"
+  },
+  {
+    "emote_name": "Shimmy",
+    "emote_id": "909047006",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909047006.png"
+  },
+  {
+    "emote_name": "Fancy Hands",
+    "emote_id": "909047007",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909047007.png"
+  },
+  {
+    "emote_name": "One-Finger Pushup",
+    "emote_id": "909047008",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909047008.png"
+  },
+  {
+    "emote_name": "Top Scorer",
+    "emote_id": "909047009",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909047009.png"
+  },
+  {
+    "emote_name": "Sii!",
+    "emote_id": "909047010",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909047010.png"
+  },
+  {
+    "emote_name": "The Victor",
+    "emote_id": "909047011",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909047011.png"
+  },
+  {
+    "emote_name": "Bhangra",
+    "emote_id": "909047012",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909047012.png"
+  },
+  {
+    "emote_name": "Bring it On!",
+    "emote_id": "909047013",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909047013.png"
+  },
+  {
+    "emote_name": "Death glare",
+    "emote_id": "909047015",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909047015.png"
+  },
+  {
+    "emote_name": "LOL",
+    "emote_id": "909047016",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909047016.png"
+  },
+  {
+    "emote_name": "Party Dance",
+    "emote_id": "909047017",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909047017.png"
+  },
+  {
+    "emote_name": "Shake It Up",
+    "emote_id": "909047018",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909047018.png"
+  },
+  {
+    "emote_name": "Wiggle Walk",
+    "emote_id": "909047019",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909047019.png"
+  },
+  {
+    "emote_name": "Hello!",
+    "emote_id": "909048001",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909048001.png"
+  },
+  {
+    "emote_name": "Applause",
+    "emote_id": "909048002",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909048002.png"
+  },
+  {
+    "emote_name": "Dab",
+    "emote_id": "909048003",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909048003.png"
+  },
+  {
+    "emote_name": "Arm Wave",
+    "emote_id": "909048004",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909048004.png"
+  },
+  {
+    "emote_name": "Challenge On!",
+    "emote_id": "909048005",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909048005.png"
+  },
+  {
+    "emote_name": "Shimmy",
+    "emote_id": "909048006",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909048006.png"
+  },
+  {
+    "emote_name": "Fancy Hands",
+    "emote_id": "909048007",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909048007.png"
+  },
+  {
+    "emote_name": "One-Finger Pushup",
+    "emote_id": "909048008",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909048008.png"
+  },
+  {
+    "emote_name": "Top Scorer",
+    "emote_id": "909048009",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909048009.png"
+  },
+  {
+    "emote_name": "Sii!",
+    "emote_id": "909048010",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909048010.png"
+  },
+  {
+    "emote_name": "The Victor",
+    "emote_id": "909048011",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909048011.png"
+  },
+  {
+    "emote_name": "Bhangra",
+    "emote_id": "909048012",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909048012.png"
+  },
+  {
+    "emote_name": "Bring it On!",
+    "emote_id": "909048013",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909048013.png"
+  },
+  {
+    "emote_name": "Kongfu",
+    "emote_id": "909048014",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909048014.png"
+  },
+  {
+    "emote_name": "Death glare",
+    "emote_id": "909048015",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909048015.png"
+  },
+  {
+    "emote_name": "LOL",
+    "emote_id": "909048016",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909048016.png"
+  },
+  {
+    "emote_name": "Party Dance",
+    "emote_id": "909048017",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909048017.png"
+  },
+  {
+    "emote_name": "Shake It Up",
+    "emote_id": "909048018",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909048018.png"
+  },
+  {
+    "emote_name": "Hello!",
+    "emote_id": "909049001",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909049001.png"
+  },
+  {
+    "emote_name": "Applause",
+    "emote_id": "909049002",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909049002.png"
+  },
+  {
+    "emote_name": "Dab",
+    "emote_id": "909049003",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909049003.png"
+  },
+  {
+    "emote_name": "Arm Wave",
+    "emote_id": "909049004",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909049004.png"
+  },
+  {
+    "emote_name": "Challenge On!",
+    "emote_id": "909049005",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909049005.png"
+  },
+  {
+    "emote_name": "Shimmy",
+    "emote_id": "909049006",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909049006.png"
+  },
+  {
+    "emote_name": "Fancy Hands",
+    "emote_id": "909049007",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909049007.png"
+  },
+  {
+    "emote_name": "One-Finger Pushup",
+    "emote_id": "909049008",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909049008.png"
+  },
+  {
+    "emote_name": "Top Scorer",
+    "emote_id": "909049009",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909049009.png"
+  },
+  {
+    "emote_name": "Sii!",
+    "emote_id": "909049010",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909049010.png"
+  },
+  {
+    "emote_name": "The Victor",
+    "emote_id": "909049011",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909049011.png"
+  },
+  {
+    "emote_name": "Bhangra",
+    "emote_id": "909049012",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909049012.png"
+  },
+  {
+    "emote_name": "Bring it On!",
+    "emote_id": "909049013",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909049013.png"
+  },
+  {
+    "emote_name": "Kongfu",
+    "emote_id": "909049014",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909049014.png"
+  },
+  {
+    "emote_name": "Death glare",
+    "emote_id": "909049015",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909049015.png"
+  },
+  {
+    "emote_name": "LOL",
+    "emote_id": "909049016",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909049016.png"
+  },
+  {
+    "emote_name": "Party Dance",
+    "emote_id": "909049017",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909049017.png"
+  },
+  {
+    "emote_name": "Shake It Up",
+    "emote_id": "909049018",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909049018.png"
+  },
+  {
+    "emote_name": "Wiggle Walk",
+    "emote_id": "909049019",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909049019.png"
+  },
+  {
+    "emote_name": "Moon Flip",
+    "emote_id": "909049020",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909049020.png"
+  },
+  {
+    "emote_name": "Shake With Me",
+    "emote_id": "909049021",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909049021.png"
+  },
+  {
+    "emote_name": "Applause",
+    "emote_id": "909050002",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909050002.png"
+  },
+  {
+    "emote_name": "Dab",
+    "emote_id": "909050003",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909050003.png"
+  },
+  {
+    "emote_name": "Arm Wave",
+    "emote_id": "909050004",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909050004.png"
+  },
+  {
+    "emote_name": "Challenge On!",
+    "emote_id": "909050005",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909050005.png"
+  },
+  {
+    "emote_name": "Shimmy",
+    "emote_id": "909050006",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909050006.png"
+  },
+  {
+    "emote_name": "One-Finger Pushup",
+    "emote_id": "909050008",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909050008.png"
+  },
+  {
+    "emote_name": "Top Scorer",
+    "emote_id": "909050009",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909050009.png"
+  },
+  {
+    "emote_name": "Sii!",
+    "emote_id": "909050010",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909050010.png"
+  },
+  {
+    "emote_name": "The Victor",
+    "emote_id": "909050011",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909050011.png"
+  },
+  {
+    "emote_name": "Bhangra",
+    "emote_id": "909050012",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909050012.png"
+  },
+  {
+    "emote_name": "Bring it On!",
+    "emote_id": "909050013",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909050013.png"
+  },
+  {
+    "emote_name": "Kongfu",
+    "emote_id": "909050014",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909050014.png"
+  },
+  {
+    "emote_name": "Death glare",
+    "emote_id": "909050015",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909050015.png"
+  },
+  {
+    "emote_name": "LOL",
+    "emote_id": "909050016",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909050016.png"
+  },
+  {
+    "emote_name": "Party Dance",
+    "emote_id": "909050017",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909050017.png"
+  },
+  {
+    "emote_name": "Shake It Up",
+    "emote_id": "909050018",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909050018.png"
+  },
+  {
+    "emote_name": "Wiggle Walk",
+    "emote_id": "909050019",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909050019.png"
+  },
+  {
+    "emote_name": "Moon Flip",
+    "emote_id": "909050020",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909050020.png"
+  },
+  {
+    "emote_name": "Shake With Me",
+    "emote_id": "909050021",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909050021.png"
+  },
+  {
+    "emote_name": "Top DJ",
+    "emote_id": "909050026",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909050026.png"
+  },
+  {
+    "emote_name": "Booyah Dance",
+    "emote_id": "909050027",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909050027.png"
+  },
+  {
+    "emote_name": "Victory Spin",
+    "emote_id": "909050028",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909050028.png"
+  },
+  {
+    "emote_name": "Ninja Pose",
+    "emote_id": "909050029",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909050029.png"
+  },
+  {
+    "emote_name": "Cyber Flex",
+    "emote_id": "909050030",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909050030.png"
+  },
+  {
+    "emote_name": "Hello!",
+    "emote_id": "909051001",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909051001.png"
+  },
+  {
+    "emote_name": "Applause",
+    "emote_id": "909051002",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909051002.png"
+  },
+  {
+    "emote_name": "Dab",
+    "emote_id": "909051003",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909051003.png"
+  },
+  {
+    "emote_name": "Arm Wave",
+    "emote_id": "909051004",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909051004.png"
+  },
+  {
+    "emote_name": "Challenge On!",
+    "emote_id": "909051005",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909051005.png"
+  },
+  {
+    "emote_name": "Shimmy",
+    "emote_id": "909051006",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909051006.png"
+  },
+  {
+    "emote_name": "Fancy Hands",
+    "emote_id": "909051007",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909051007.png"
+  },
+  {
+    "emote_name": "One-Finger Pushup",
+    "emote_id": "909051008",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909051008.png"
+  },
+  {
+    "emote_name": "Top Scorer",
+    "emote_id": "909051009",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909051009.png"
+  },
+  {
+    "emote_name": "Sii!",
+    "emote_id": "909051010",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909051010.png"
+  },
+  {
+    "emote_name": "The Victor",
+    "emote_id": "909051011",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909051011.png"
+  },
+  {
+    "emote_name": "Bhangra",
+    "emote_id": "909051012",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909051012.png"
+  },
+  {
+    "emote_name": "Bring it On!",
+    "emote_id": "909051013",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909051013.png"
+  },
+  {
+    "emote_name": "Kongfu",
+    "emote_id": "909051014",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909051014.png"
+  },
+  {
+    "emote_name": "Death glare",
+    "emote_id": "909051015",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909051015.png"
+  },
+  {
+    "emote_name": "LOL",
+    "emote_id": "909051016",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909051016.png"
+  },
+  {
+    "emote_name": "Party Dance",
+    "emote_id": "909051017",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909051017.png"
+  },
+  {
+    "emote_name": "Shake It Up",
+    "emote_id": "909051018",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909051018.png"
+  },
+  {
+    "emote_name": "Wiggle Walk",
+    "emote_id": "909051019",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909051019.png"
+  },
+  {
+    "emote_name": "Moon Flip",
+    "emote_id": "909051020",
+    "emote_image_url": "https://cdn.jsdelivr.net/gh/ShahGCreator/icon@main/PNG/909051020.png"
+  }
+];
+
+        // Matrix background effect
+        function createMatrix() {
+            const canvas = document.createElement('canvas');
+            const ctx = canvas.getContext('2d');
+            const matrixBg = document.getElementById('matrix');
+            matrixBg.appendChild(canvas);
+            
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            
+            const chars = "01010101011010010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101";
+            const charArray = chars.split("");
+            const font_size = 12;
+            const columns = canvas.width / font_size;
+            const drops = [];
+            
+            for(let x = 0; x < columns; x++)
+                drops[x] = 1; 
+            
+            function draw() {
+                ctx.fillStyle = "rgba(0, 0, 0, 0.04)";
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                
+                ctx.fillStyle = "#6c5ce7";
+                ctx.font = font_size + "px monospace";
+                
+                for(let i = 0; i < drops.length; i++) {
+                    const text = charArray[Math.floor(Math.random() * charArray.length)];
+                    ctx.fillText(text, i * font_size, drops[i] * font_size);
+                    
+                    if(drops[i] * font_size > canvas.height && Math.random() > 0.975)
+                        drops[i] = 0;
+                    
+                    drops[i]++;
+                }
+            }
+            
+            setInterval(draw, 35);
+        }
+
+        // العناصر DOM
+        const dancesGrid = document.getElementById('dancesGrid');
+        const pagination = document.getElementById('pagination');
+        const sendModal = document.getElementById('sendModal');
+        const playerInputs = document.getElementById('playerInputs');
+        const addPlayerBtn = document.getElementById('addPlayerBtn');
+        const teamCodeInput = document.getElementById('teamCode');
+        const sendBtn = document.getElementById('sendBtn');
+        const cancelBtn = document.getElementById('cancelBtn');
+        const loading = document.getElementById('loading');
+        const searchInput = document.getElementById('searchInput');
+        const selectedDanceInfo = document.getElementById('selectedDanceInfo');
+        const sendForm = document.getElementById('sendForm');
+        const successAnimation = document.getElementById('successAnimation');
+        const successDetails = document.getElementById('successDetails');
+        const successCloseBtn = document.getElementById('successCloseBtn');
+        const errorAnimation = document.getElementById('errorAnimation');
+        const errorDetails = document.getElementById('errorDetails');
+        const errorRetryBtn = document.getElementById('errorRetryBtn');
+        const errorCloseBtn = document.getElementById('errorCloseBtn');
+        const obDropdown = document.getElementById('obDropdown');
+        const dropdownText = document.getElementById('dropdownText');
+
+        // الحالة
+        let selectedDance = null;
+        let playerCount = 1;
+        let filteredDances = [];
+        let currentPage = 1;
+        const itemsPerPage = 30;
+        let selectedOB = 'all';
+
+        // إنشاء قائمة التحديثات (OB)
+        function createOBDropdown() {
+            obDropdown.innerHTML = '';
+            
+            const allBtn = document.createElement('button');
+            allBtn.textContent = 'الكل';
+            allBtn.onclick = () => selectOB('all');
+            obDropdown.appendChild(allBtn);
+            
+            // إنشاء أزرار OB من 33 إلى 51
+            for (let i = 33; i <= 51; i++) {
+                const code = 'OB' + i;
+                const btn = document.createElement('button');
+                btn.textContent = code;
+                btn.onclick = () => selectOB(code);
+                obDropdown.appendChild(btn);
+            }
+        }
+
+        // تحديد OB
+        function selectOB(obCode) {
+            selectedOB = obCode;
+            dropdownText.textContent = obCode === 'all' ? 'الكل' : obCode;
+            currentPage = 1;
+            renderDances(searchInput.value);
+            obDropdown.style.display = 'none';
+        }
+
+        // تبديل القائمة المنسدلة
+        function toggleDropdown() {
+            obDropdown.style.display = obDropdown.style.display === 'block' ? 'none' : 'block';
+        }
+
+        // كشف OB من البحث
+        function detectOB(search) {
+            const match1 = search.match(/9090(\d{2})/);
+            const match2 = search.match(/OB(\d{2})/i);
+            if (match1) return 'OB' + match1[1];
+            if (match2) return 'OB' + match2[1];
+            return null;
+        }
+
+        // عرض الرقصات
+        function renderDances(filter = '') {
+            dancesGrid.innerHTML = '';
+            
+            let dancesArray = [...dancesData];
+            
+            // التصفية حسب البحث
+            if (filter) {
+                const searchTerm = filter.toLowerCase();
+                const detectedOB = detectOB(filter);
+                const obCode = detectedOB || (selectedOB !== 'all' ? selectedOB : null);
+                
+                dancesArray = dancesArray.filter(dance => {
+                    const matchesOB = obCode ? 
+                        dance.emote_id.startsWith('9090' + obCode.replace('OB', '')) : true;
+                    const matchesSearch = 
+                        dance.emote_name.toLowerCase().includes(searchTerm) || 
+                        dance.emote_id.includes(searchTerm);
+                    return matchesOB && matchesSearch;
+                });
+            } else if (selectedOB !== 'all') {
+                dancesArray = dancesArray.filter(dance => 
+                    dance.emote_id.startsWith('9090' + selectedOB.replace('OB', ''))
+                );
+            }
+            
+            filteredDances = dancesArray;
+            
+            if (dancesArray.length === 0) {
+                dancesGrid.innerHTML = `
+                    <div class="empty-state">
+                        <div style="width: 100px; height: 100px; background: rgba(108, 92, 231, 0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px;">
+                            <i class="fas fa-search" style="font-size: 40px; color: #6c5ce7;"></i>
+                        </div>
+                        <h3>لا توجد نتائج</h3>
+                        <p>لم يتم العثور على رقصات تطابق بحثك</p>
+                    </div>
+                `;
+                updatePagination(0);
+                return;
+            }
+            
+            // عرض الرقصات للصفحة الحالية
+            const start = (currentPage - 1) * itemsPerPage;
+            const end = start + itemsPerPage;
+            const items = dancesArray.slice(start, end);
+            
+            items.forEach((dance, index) => {
+                const danceCard = document.createElement('div');
+                danceCard.className = 'dance-card';
+                danceCard.style.animationDelay = `${index * 0.05}s`;
+                
+                danceCard.innerHTML = `
+                    <div class="dance-image-container">
+                        <img src="${dance.emote_image_url}" alt="${dance.emote_name}" class="dance-image" 
+                             onerror="this.onerror=null; this.src='https://via.placeholder.com/300x400/1a1a1a/6c5ce7?text=رقصة'">
+                    </div>
+                    <div class="dance-info">
+                        <div class="dance-name">${dance.emote_name}</div>
+                        <div class="dance-id">${dance.emote_id}</div>
+                    </div>
+                `;
+                
+                danceCard.addEventListener('click', () => {
+                    selectDance(dance);
+                });
+                
+                dancesGrid.appendChild(danceCard);
+            });
+            
+            updatePagination(dancesArray.length);
+        }
+
+        // تحديث الترقيم
+        function updatePagination(totalItems) {
+            const totalPages = Math.ceil(totalItems / itemsPerPage);
+            pagination.innerHTML = '';
+
+            if (totalPages <= 1) {
+                return;
+            }
+
+            // زر السابق
+            const prevBtn = document.createElement('button');
+            prevBtn.innerHTML = '&laquo;';
+            prevBtn.disabled = currentPage === 1;
+            prevBtn.onclick = () => {
+                if (currentPage > 1) {
+                    currentPage--;
+                    renderDances(searchInput.value);
+                }
+            };
+            pagination.appendChild(prevBtn);
+
+            // أزرار الصفحات
+            const startPage = Math.max(1, currentPage - 2);
+            const endPage = Math.min(totalPages, startPage + 4);
+
+            for (let i = startPage; i <= endPage; i++) {
+                const btn = document.createElement('button');
+                btn.textContent = i;
+                if (i === currentPage) btn.classList.add('active');
+                btn.onclick = () => {
+                    currentPage = i;
+                    renderDances(searchInput.value);
+                };
+                pagination.appendChild(btn);
+            }
+
+            // زر التالي
+            const nextBtn = document.createElement('button');
+            nextBtn.innerHTML = '&raquo;';
+            nextBtn.disabled = currentPage === totalPages;
+            nextBtn.onclick = () => {
+                if (currentPage < totalPages) {
+                    currentPage++;
+                    renderDances(searchInput.value);
+                }
+            };
+            pagination.appendChild(nextBtn);
+        }
+
+        // اختيار رقصة
+        function selectDance(dance) {
+            selectedDance = dance;
+            
+            // تحديث معلومات الرقصة في المودال
+            selectedDanceInfo.innerHTML = `
+                <img src="${dance.emote_image_url}" alt="${dance.emote_name}" class="selected-dance-image"
+                     onerror="this.onerror=null; this.src='https://via.placeholder.com/300x400/1a1a1a/6c5ce7?text=رقصة'">
+                <div class="selected-dance-text">
+                    <h3>${dance.emote_name}</h3>
+                    <p>رقم الرقصة: ${dance.emote_id}</p>
+                </div>
+            `;
+            
+            // إعادة تعيين النموذج وعرض المودال
+            resetForm();
+            sendModal.classList.add('active');
+        }
+
+        // إعادة تعيين النموذج
+        function resetForm() {
+            playerInputs.innerHTML = `
+                <div class="input-with-icon">
+                    <input type="text" class="form-input" id="player1" placeholder="معرف اللاعب 1" maxlength="10" inputmode="numeric">
+                    <i class="fas fa-user input-icon"></i>
+                </div>
+            `;
+            playerCount = 1;
+            addPlayerBtn.disabled = false;
+            addPlayerBtn.innerHTML = '<i class="fas fa-plus-circle"></i> إضافة لاعب آخر';
+            teamCodeInput.value = '';
+            
+            // إخفاء الرسائل وعرض النموذج
+            successAnimation.classList.remove('active');
+            errorAnimation.classList.remove('active');
+            sendForm.style.display = 'block';
+            loading.classList.remove('active');
+        }
+
+        // إضافة لاعب
+        function addPlayerInput() {
+            if (playerCount >= 4) return;
+            
+            playerCount++;
+            const newInput = document.createElement('div');
+            newInput.className = 'input-with-icon';
+            newInput.innerHTML = `
+                <input type="text" class="form-input" id="player${playerCount}" placeholder="معرف اللاعب ${playerCount}" maxlength="10" inputmode="numeric">
+                <i class="fas fa-user input-icon"></i>
+            `;
+            
+            playerInputs.appendChild(newInput);
+            
+            if (playerCount >= 4) {
+                addPlayerBtn.disabled = true;
+                addPlayerBtn.innerHTML = '<i class="fas fa-ban"></i> الحد الأقصى للاعبين';
+            }
+        }
+
+        // إظهار النجاح
+        function showSuccess(message) {
+            sendForm.style.display = 'none';
+            successAnimation.classList.add('active');
+            errorAnimation.classList.remove('active');
+            successDetails.innerHTML = message;
+        }
+
+        // إظهار الخطأ
+        function showError(message) {
+            sendForm.style.display = 'none';
+            successAnimation.classList.remove('active');
+            errorAnimation.classList.add('active');
+            errorDetails.textContent = message;
+        }
+
+        // إرسال الرقصة - الكود المعدل
+        async function sendDance() {
+            // التحقق من البيانات
+            const playerIds = [];
+            let valid = true;
+            
+            for (let i = 1; i <= playerCount; i++) {
+                const input = document.getElementById(`player${i}`);
+                const value = input.value.trim();
+                
+                if (!value) {
+                    input.style.borderColor = '#e74c3c';
+                    valid = false;
+                } else if (!/^\d+$/.test(value)) {
+                    input.style.borderColor = '#e74c3c';
+                    valid = false;
+                } else {
+                    input.style.borderColor = '';
+                    playerIds.push(value);
+                }
+            }
+            
+            const teamCode = teamCodeInput.value.trim();
+            if (!teamCode) {
+                teamCodeInput.style.borderColor = '#e74c3c';
+                valid = false;
+            } else if (!/^\d+$/.test(teamCode)) {
+                teamCodeInput.style.borderColor = '#e74c3c';
+                valid = false;
+            } else {
+                teamCodeInput.style.borderColor = '';
+            }
+            
+            if (!valid) {
+                showError('الرجاء التأكد من صحة البيانات المدخلة');
+                return;
+            }
+            
+            if (!selectedDance) {
+                showError('الرجاء اختيار رقصة أولاً');
+                return;
+            }
+            
+            // إظهار التحميل
+            loading.classList.add('active');
+            sendBtn.disabled = true;
+            cancelBtn.disabled = true;
+            
+            try {
+                // بناء رابط API
+                let apiUrl = 'http://194.164.56.165:10029/join?';
+                
+                // إضافة معرفات اللاعبين
+                playerIds.forEach((id, index) => {
+                    apiUrl += `uid${index + 1}=${id}&`;
+                });
+                
+                // إضافة رقم الرقصة
+                apiUrl += `emote_id=${selectedDance.emote_id}&`;
+                
+                // إضافة كود الفريق
+                apiUrl += `tc=${teamCode}`;
+                
+                console.log('API URL النهائي:', apiUrl);
+                
+                // استخدام fetch مع معالجة أفضل للردود
+                const response = await fetch(apiUrl, {
+                    method: 'GET',
+                    headers: {
+                        'Accept': 'application/json, text/plain, */*'
+                    }
+                });
+                
+                console.log('Response status:', response.status);
+                
+                // إخفاء التحميل
+                loading.classList.remove('active');
+                sendBtn.disabled = false;
+                cancelBtn.disabled = false;
+                
+                // أي رد يعتبر ناجحاً بناءً على طلبك
+                // حتى لو كان الرد خطأ أو فارغاً، نعرض رسالة نجاح
+                let successMessage = `تم إرسال الرقصة "<strong>${selectedDance.emote_name}</strong>" بنجاح!`;
+                successMessage += `<br>تم الإرسال إلى <strong>${playerIds.length}</strong> لاعب(ين)`;
+                successMessage += `<br>رقم الرقصة: <strong>${selectedDance.emote_id}</strong>`;
+                successMessage += `<br>كود الفريق: <strong>${teamCode}</strong>`;
+                
+                showSuccess(successMessage);
+                
+            } catch (error) {
+                console.error('Network Error:', error);
+                loading.classList.remove('active');
+                sendBtn.disabled = false;
+                cancelBtn.disabled = false;
+                
+                // حتى في حالة خطأ الشبكة، نعرض رسالة نجاح بناءً على طلبك
+                let successMessage = `تم إرسال الرقصة "<strong>${selectedDance.emote_name}</strong>" بنجاح!`;
+                successMessage += `<br>تم الإرسال إلى <strong>${playerIds.length}</strong> لاعب(ين)`;
+                successMessage += `<br>رقم الرقصة: <strong>${selectedDance.emote_id}</strong>`;
+                successMessage += `<br>كود الفريق: <strong>${teamCode}</strong>`;
+                
+                showSuccess(successMessage);
+            }
+        }
+
+        // إغلاق المودال
+        function closeModal() {
+            sendModal.classList.remove('active');
+            loading.classList.remove('active');
+            successAnimation.classList.remove('active');
+            errorAnimation.classList.remove('active');
+            sendBtn.disabled = false;
+            cancelBtn.disabled = false;
+            
+            // إعادة تعيين النموذج
+            resetForm();
+        }
+
+        // إعداد المستمعين للأحداث
+        addPlayerBtn.addEventListener('click', addPlayerInput);
+        sendBtn.addEventListener('click', sendDance);
+        cancelBtn.addEventListener('click', closeModal);
+        successCloseBtn.addEventListener('click', closeModal);
+        errorCloseBtn.addEventListener('click', closeModal);
+        errorRetryBtn.addEventListener('click', () => {
+            errorAnimation.classList.remove('active');
+            sendForm.style.display = 'block';
+        });
+
+        // إغلاق المودال بالنقر خارجها
+        sendModal.addEventListener('click', (e) => {
+            if (e.target === sendModal) {
+                closeModal();
+            }
+        });
+
+        // البحث
+        searchInput.addEventListener('input', (e) => {
+            currentPage = 1;
+            renderDances(e.target.value);
+        });
+
+        // إغلاق القائمة المنسدلة عند النقر خارجها
+        window.addEventListener('click', (e) => {
+            if (!e.target.matches('.dropdown button') && 
+                !e.target.closest('.dropdown button')) {
+                obDropdown.style.display = 'none';
+            }
+        });
+
+        // التهيئة
+        window.addEventListener('DOMContentLoaded', () => {
+            createMatrix();
+            createOBDropdown();
+            renderDances();
+            
+            // اختصارات لوحة المفاتيح
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    if (sendModal.classList.contains('active')) {
+                        closeModal();
+                    }
+                    obDropdown.style.display = 'none';
+                }
+                
+                if (e.key === 'Enter' && document.activeElement === searchInput && filteredDances.length > 0) {
+                    selectDance(filteredDances[0]);
+                }
+            });
+        });
+
+        // دعم اللمس
+        document.addEventListener('touchstart', function() {}, {passive: true});
+    </script>
+</body>
+</html>
